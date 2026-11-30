@@ -38,13 +38,14 @@ def Menu():
 fullscreen_checkbox = None
 
 def Settings(which_checkbox, boolean, frame):
-    global checkboxes, settings_header, fullscreen_text, fullscreen_checkbox, aspectratio_text, aspectratio_left_button, aspectratio_right_button
+    global checkboxes, settings_header, fullscreen_text, fullscreen_checkbox, aspectratio_text, aspectratio_left_button, aspectratio_right_button, aspectratio_size, arrowtiles
     scale = (minesweeper.tile_scale - 0.5)
     settings_header = UI.Text(text="~ Video & Audio ~", font_size=23, x=90, y=160, color=WHITE)
     fullscreen_text = UI.Text("Fullscreen?", 20, 75, 200, WHITE)
     aspectratio_text = UI.Text("Aspect Ratio:", 20, 75, 275, WHITE)
-    aspectratio_left_button = UI.ArrowTile(x=250, y=275, scale=scale / 1.5, direction="Left")
-    # aspectratio_right_button = UI.ArrowTile(x=250, y=365, direction="Right")
+    aspectratio_left_button = UI.ArrowTile(x=200, y=275, scale=scale / 1.5, direction="Left")
+    aspectratio_right_button = UI.ArrowTile(x=300, y=275, scale=scale / 1.5, direction="Right")
+    aspectratio_size = UI.Text(text="800x600", font_size=18, x=230, y=276, color=WHITE)
 
     match which_checkbox:
         case "Fullscreen":
@@ -53,6 +54,7 @@ def Settings(which_checkbox, boolean, frame):
             pass
 
     checkboxes = [fullscreen_checkbox]
+    arrowtiles = [aspectratio_left_button, aspectratio_right_button]
 
 
 preference_data = None
@@ -154,6 +156,14 @@ while running:
 
     Menu()
 
+    for arrowtile in arrowtiles:
+        if gamestate == "Settings" and arrowtile.interactable:
+            if arrowtile.rect.collidepoint(mouse_pos):
+                clickable_mouse = True
+                if MOUSEDOWN and ev.button == 1:
+                    arrowtile.temp_img = arrowtile.image
+                    arrowtile.image = arrowtile.pressed
+
     # =============== GAMESTATE =============== #
     match gamestate:
         case "Menu": # =============== MENU SCREEN =============== #
@@ -198,13 +208,17 @@ while running:
             for checkbox in checkboxes:
                 checkbox.interactable = True
 
+            for arrowtile in arrowtiles:
+                arrowtile.interactable = True
+
             drawrect(back_button.bgcolor, back_button.rect)
 
-            for thing in [fullscreen_text, settings_header, aspectratio_text, back_button]:
+            for thing in [fullscreen_text, settings_header, aspectratio_text, back_button, aspectratio_size]:
                 drawblit(thing.text, thing.textlocation)
                 
             drawblit(fullscreen_checkbox.image, fullscreen_checkbox.location)
             drawblit(aspectratio_left_button.image, aspectratio_left_button.location)
+            drawblit(aspectratio_right_button.image, aspectratio_right_button.location)
 
         case "Quitting":
             if fading_value < 255:

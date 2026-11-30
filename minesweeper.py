@@ -3,8 +3,8 @@ import pygame, math, configurating
 pygame.display.init()
 pygame.font.init()
 
-num_rows = 12
-num_columns = 12
+num_rows = 10
+num_columns = 10
 
 tile_scale = 3
 mines = 20

@@ -74,12 +74,15 @@ class ArrowTile:
       self.interactable = True
       self.rect = pygame.Rect((x, y, 16 * scale, 16 * scale))
       self.location = (x, y)
+      self.direction = direction
+      self.temp_img = None
       if direction == "Left":
          self.image = tile_sheet.get_image(18, 16, 16, scale)
          self.pressed = tile_sheet.get_image(20, 16, 16, scale)
       elif direction == "Right":
          self.image = tile_sheet.get_image(19, 16, 16, scale)
          self.pressed = tile_sheet.get_image(21, 16, 16, scale)
+
 
 def fontrendering(text, font_size, color):
   font = pygame.font.SysFont("Times New Roman", font_size)
