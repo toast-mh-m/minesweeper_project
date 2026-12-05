@@ -11,7 +11,7 @@ def number_images(number_sheet, tile_scale):
     neg, blank, num_9, num_8, num_7, num_6, num_5, num_4, num_3, num_2, num_1, num_0 = num_list
     return num_0, num_1, num_2, num_3, num_4, num_5, num_6, num_7, num_8, num_9, blank, neg
 
-def make_tiles(num_rows, num_columns, tile_sheet, tile_scale, SCREEN_WIDTH, SCREEN_HEIGHT, Tile, tiles, sweeper_map, sweeper_map_location, mines):
+def make_tiles(num_rows, num_columns, tile_sheet, tile_scale, screen_width, screen_height, Tile, tiles, sweeper_map, sweeper_map_location, mines):
     # ======================================== TILE APPEARANCES ========================================
     tile_list = []
     for i in range(11):
@@ -26,8 +26,8 @@ def make_tiles(num_rows, num_columns, tile_sheet, tile_scale, SCREEN_WIDTH, SCRE
     for rows in range(num_rows):
         for columns in range(num_columns):
             temp_tile_img = tile_sheet.get_image(0, 16, 16, tile_scale)
-            x_local = (columns * (16 * tile_scale)) + ((SCREEN_WIDTH // 2)) - (num_columns * 8 * tile_scale)
-            y_local = (rows * (16 * tile_scale)) + ((SCREEN_HEIGHT // 2)) - (num_rows * 8 * tile_scale)
+            x_local = (columns * (16 * tile_scale)) + ((screen_width // 2)) - (num_columns * 8 * tile_scale)
+            y_local = (rows * (16 * tile_scale)) + ((screen_height // 2)) - (num_rows * 8 * tile_scale)
             temp_tile_location = (x_local, y_local)
 
             temp_tile = Tile(temp_tile_img, temp_tile_location, False)

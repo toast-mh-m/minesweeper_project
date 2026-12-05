@@ -11,18 +11,17 @@ tick_sfx = pygame.mixer.Sound(os.path.join("audio", "tick.mp3"))
 explode_sfx.set_volume(0.25)
 tick_sfx.set_volume(0.1)
 
-
 # == Menu
 def Menu():
     global header_text, start_button, outline_start_button, settings_button, outline_settings_button, back_button, quit_button, outline_quit_button, buttons, credits
     header_text = UI.Text(text="Test", font_size=60, x=initiate_center, y=initiate_center, color=WHITE)
     difference = 0
-    if SCREEN_WIDTH == FULL_W:
+    if screen_width == FULL_W:
         difference = 75
     else:
         difference = 30
     
-    credits = UI.Text("made by /jm\\", 15, 10, SCREEN_HEIGHT - difference, WHITE)
+    credits = UI.Text("made by /jm\\", 15, 10, screen_height - difference, WHITE)
     outline_start_button = UI.OUTLINEBUTTON(None, 75, 110, 60, WHITE)
     outline_settings_button = UI.OUTLINEBUTTON(None, 150, 110, 60, WHITE)
     outline_quit_button = UI.OUTLINEBUTTON(None, 225, 110, 60, WHITE)
@@ -37,9 +36,11 @@ def Menu():
 # == Settings
 fullscreen_checkbox = None
 
-def Settings(which_checkbox, boolean, frame):
-    global checkboxes, settings_header, fullscreen_text, fullscreen_checkbox, aspectratio_text, aspectratio_left_button, aspectratio_right_button, aspectratio_size, arrowtiles
+def Settings(which_setting, boolean, frameorindex):
+    global checkboxes, settings_header, fullscreen_text, fullscreen_checkbox, aspectratio_text, aspectratio_left_button, aspectratio_right_button, aspectratio_size, arrowtiles, screen_width, screen_height, save_settings, save_settings_outline, temp_width, temp_height
     scale = (minesweeper.tile_scale - 0.5)
+    save_settings = UI.Button(x=screen_width // 2, y=175, width=150, height=100, text="Save Changes", font_size=20, font_color=WHITE, bgcolor=BLACK, interactable=False)
+    save_settings_outline = UI.OUTLINEBUTTON(x=screen_width // 2, y=175, width=160, height=110, bgcolor=WHITE)
     settings_header = UI.Text(text="~ Video & Audio ~", font_size=23, x=90, y=160, color=WHITE)
     fullscreen_text = UI.Text("Fullscreen?", 20, 75, 200, WHITE)
     aspectratio_text = UI.Text("Aspect Ratio:", 20, 75, 275, WHITE)
@@ -47,9 +48,24 @@ def Settings(which_checkbox, boolean, frame):
     aspectratio_right_button = UI.ArrowTile(x=300, y=275, scale=scale / 1.5, direction="Right")
     aspectratio_size = UI.Text(text="800x600", font_size=18, x=230, y=276, color=WHITE)
 
-    match which_checkbox:
+    match which_setting:
         case "Fullscreen":
-            fullscreen_checkbox = UI.Checkbox(name="Fullscreen", x=200, y=190, frame=frame, scale=scale, toggle=boolean)
+            fullscreen_checkbox = UI.Checkbox(name="Fullscreen", x=200, y=190, frame=frameorindex, scale=scale, toggle=boolean)
+        case "Aspect Ratio":
+            if isinstance(frameorindex, int): # default
+                screen_width, screen_height = int(window_sizes[frameorindex][:3]), int(window_sizes[frameorindex][4:6])
+            else:
+                width_displacement = height_displacement = None
+                if len(frameorindex) - 1 == 7: # 3num x 3num
+                    width_displacement, height_displacement = 3, 4
+                else: # 4num x 3num / 4num
+                    width_displacement, height_displacement = 4, 5
+
+                screen_width = temp_width = int(frameorindex[:width_displacement])
+                screen_height = temp_height = int(frameorindex[height_displacement:])
+                windowone.size = (screen_width, screen_height)
+                windowone.position = pygame.WINDOWPOS_CENTERED
+
         case _:
             pass
 
@@ -59,35 +75,32 @@ def Settings(which_checkbox, boolean, frame):
 
 preference_data = None
 try: # if have opened prior
-    if os.path.isfile("preferences.txt"):
+    if os.path.isfile("info.txt"):
         pass
 
-    with open("preferences.txt", "r") as f:
+    with open("info.txt", "r") as f:
         preference_data = f.readlines()
 
     # == fullscreen
     frame = 17 if eval(preference_data[1][12:]) else 16
     Settings("Fullscreen", eval(preference_data[1][12:]), frame)
     # == aspect ratio
-    list = [""]
-    Settings("AspectRatio", None, list)
+    Settings("Aspect Ratio", None, preference_data[2][13:])
 
     
 except FileNotFoundError:
-    with open("preferences.txt", "w") as f:
-        f.write("***** - PLAYER PREFERENCES - *****")
-        f.write("\nFullscreen: False")
-        f.write("\nAspectRatio: 800x600")
+    with open("info.txt", "w") as f:
+        for text in default_information:
+            f.write(text)
 
-    with open("preferences.txt", "r") as f:
+    with open("info.txt", "r") as f:
         preference_data = f.readlines()
 
     # == fullscreen
     frame = 17 if eval(preference_data[1][12:]) else 16
     Settings("Fullscreen", False, frame)
     # == aspect ratio
-    list = [""]
-    Settings("AspectRatio", None, list)
+    Settings("Aspect Ratio", None, 0)
 
 
 
@@ -110,10 +123,10 @@ except FileNotFoundError:
 
 
 
-face = minesweeper.Face(face_sheet, SCREEN_WIDTH, SCREEN_HEIGHT, False)
+face = minesweeper.Face(face_sheet, screen_width, screen_height, False)
 
-timer_num_img, timer_num_local = minesweeper.minesweeper_timer(number_sheet, SCREEN_WIDTH, SCREEN_HEIGHT)
-mine_num_img, mine_num_local = minesweeper.remaining_mines(number_sheet, SCREEN_WIDTH, SCREEN_HEIGHT)
+timer_num_img, timer_num_local = minesweeper.minesweeper_timer(number_sheet, screen_width, screen_height)
+mine_num_img, mine_num_local = minesweeper.remaining_mines(number_sheet, screen_width, screen_height)
 
 # =============== RUNNING =============== #
 while running:
@@ -127,28 +140,29 @@ while running:
             case "Fullscreen":
                 end_result = frame = None
                 if checkbox.toggle:
-                    SCREEN_WIDTH, SCREEN_HEIGHT = FULL_W, FULL_H
+                    if temp_width == screen_width:
+                        temp_width, temp_height = screen_width, screen_height
+                    screen_width, screen_height = FULL_W, FULL_H
                     windowone.set_fullscreen(True)
                     end_result = True
                     frame = 17
                 elif not checkbox.toggle:
-                    SCREEN_WIDTH = SCREEN_HEIGHT = 900
+                    screen_width, screen_height = temp_width, temp_height
                     windowone.set_windowed()
                     end_result = False
                     frame = 16
 
-                windowone.size = (SCREEN_WIDTH, SCREEN_HEIGHT)
-
-                with open("preferences.txt", "a") as f:
+                with open("info.txt", "a") as f:
                     if end_result:
                         preference_data[1] = "Fullscreen: True\n"
                     else:
                         preference_data[1] = "Fullscreen: False\n"
 
-                with open("preferences.txt", "w") as f:
+                with open("info.txt", "w") as f:
                     f.writelines(preference_data)
 
                 Settings("Fullscreen", end_result, frame)
+
             case "AspectRatio":
                 end_result = frame = None
                 pass
@@ -219,6 +233,8 @@ while running:
             drawblit(fullscreen_checkbox.image, fullscreen_checkbox.location)
             drawblit(aspectratio_left_button.image, aspectratio_left_button.location)
             drawblit(aspectratio_right_button.image, aspectratio_right_button.location)
+            drawrect(settings_button.bgcolor, settings_button.rect)
+            drawblit(settings_button.text, settings_button.location)
 
         case "Quitting":
             if fading_value < 255:
@@ -242,7 +258,7 @@ while running:
                 minesweeper.sweeper_map = []
                 minesweeper.sweeper_map_location = []
                 minesweeper.minesweeper_time = 0
-                configurating.make_tiles(minesweeper.num_rows, minesweeper.num_columns, tile_sheet, minesweeper.tile_scale, SCREEN_WIDTH, SCREEN_HEIGHT, minesweeper.Tile, minesweeper.tiles, minesweeper.sweeper_map, minesweeper.sweeper_map_location, minesweeper.mines)
+                configurating.make_tiles(minesweeper.num_rows, minesweeper.num_columns, tile_sheet, minesweeper.tile_scale, screen_width, screen_height, minesweeper.Tile, minesweeper.tiles, minesweeper.sweeper_map, minesweeper.sweeper_map_location, minesweeper.mines)
                 end_game = False
                 win = False
 
@@ -352,7 +368,7 @@ while running:
                     start_button.interactable = False
                     settings_button.interactable = False
                     face.interactable = True
-                    configurating.make_tiles(minesweeper.num_rows, minesweeper.num_columns, tile_sheet, minesweeper.tile_scale, SCREEN_WIDTH, SCREEN_HEIGHT, minesweeper.Tile, minesweeper.tiles, minesweeper.sweeper_map, minesweeper.sweeper_map_location, minesweeper.mines)
+                    configurating.make_tiles(minesweeper.num_rows, minesweeper.num_columns, tile_sheet, minesweeper.tile_scale, screen_width, screen_height, minesweeper.Tile, minesweeper.tiles, minesweeper.sweeper_map, minesweeper.sweeper_map_location, minesweeper.mines)
                     for tile in minesweeper.tiles:
                         tile.interactable = True
 
@@ -388,7 +404,31 @@ while running:
                     start_button.interactable = settings_button.interactable = quit_button.interactable = False
                     gamestate = "Quitting"
 
+                # == SETTINGS ==
+                if aspectratio_right_button.rect.collidepoint(mouse_pos) and aspectratio_right_button.interactable and gamestate == "Settings":
+                    with open("info.txt", "a") as f:
+                        new_index = int(preference_data[3][13]) + 1
+                        new_size = window_sizes[new_index]
+                        preference_data[3] = f"WindowIndex: {str(new_index)}\n"
+                        preference_data[2] = f"AspectRatio: {new_size}\n"
 
+                    aspectratio_text.text = UI.fontrendering(new_size, 18, WHITE)
+
+                    if len(preference_data[2][13:]) - 1 == 7: # 3num x 3num
+                        first_cut_num_one, first_cut_num_two = 13, 16
+                        second_cut_num_one, second_cut_num_two = 17, 20
+
+                    elif len(preference_data[2][13:]) - 1 == 8: # 4num x 3num / 4num
+                        first_cut_num_one, first_cut_num_two = 13, 17
+                        second_cut_num_one, second_cut_num_two = 18, 21
+                    else: # 4num x 4num
+                        first_cut_num_one, first_cut_num_two = 13, 17
+                        second_cut_num_one, second_cut_num_two = 18, 22
+
+                    first_cut = preference_data[2][first_cut_num_one:first_cut_num_two]
+                    second_cut = preference_data[2][second_cut_num_one:second_cut_num_two]
+                    windowone.size = (first_cut, second_cut)
+                        
     drawblit(black_fading, (0, 0))
     black_fading.set_alpha(fading_value)
     windowone.flip()

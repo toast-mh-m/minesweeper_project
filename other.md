@@ -32,23 +32,13 @@ make it so you have to confirm settings!
 ### --- video & audio --- ###
 [x] fullscreen? (y/n) [auto on yes]
 [ ] aspect ratio (selection of presets) [only available on no fullscreen, just grayed out]
-800x600
-1024x768
-1280x720
-1280x800
-1440x900
-1600x1200
-1680x1050
-1920x1080
-2560x1440
-2560x1600
-
 [ ] sound slider
 
 ### --- gameplay --- ###
 [ ] amount of tiles [2 text boxes separated by an 'x'] (num rows by num columns)
+[ ] amount of mines
 [ ] controls (for clicking tile, placing a flag, reseting board)
-[ ] free blank tile (symbol on random blank tile so you don't have to guess where to click first)
+[ ] first-click safety (symbol on random blank tile so you don't have to guess where to click first)
 [ ] score streak (y/n) [auto on yes]
 
 ### --- visual/misc --- ###
