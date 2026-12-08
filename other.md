@@ -32,6 +32,8 @@ make it so you have to confirm settings!
 ### --- video & audio --- ###
 [x] fullscreen? (y/n) [auto on yes]
 [ ] aspect ratio (selection of presets) [only available on no fullscreen, just grayed out]
+- also make it so it crosses out the text if aspect ratio exceeds FULL_W & / FULL_H
+- make the left and right aspect ratio buttons into a def in another py file
 [ ] sound slider
 
 ### --- gameplay --- ###

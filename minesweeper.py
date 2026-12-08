@@ -63,15 +63,8 @@ def minesweeper_timer(number_sheet, SCR_W, SCR_H):
 
    return timer_num_img, timer_num_local
 
-def timer_display(minesweeper_time, timer_active, timer_num_img, number_sheet, tile_scale, tick_sfx):
+def timer_display(timer_num_img, number_sheet, tile_scale):
    number_0, number_1, number_2, number_3, number_4, number_5, number_6, number_7, number_8, number_9, number_blank, x = configurating.number_images(number_sheet, tile_scale)
-   compare_time = minesweeper_time
-   
-   if timer_active:
-      minesweeper_time += 1/60
-
-   if int(compare_time) != int(math.trunc(minesweeper_time)):
-      tick_sfx.play()
 
    time_string = str(math.trunc(minesweeper_time))
    match len(time_string):
@@ -113,7 +106,7 @@ def timer_display(minesweeper_time, timer_active, timer_num_img, number_sheet, t
       timer_num_img[img_position] = temp_num
       img_position += 1
    
-   return minesweeper_time, timer_active, timer_num_img
+   return timer_num_img
 
 def remaining_mines(number_sheet, SCR_W, SCR_H):
    mine_num_img = []

@@ -4,6 +4,8 @@ from minesweeper import SpriteSheet
 
 pygame.display.init()
 display_info = pygame.display.Info()
+TIMER_EVENT = pygame.event.custom_type()
+pygame.time.set_timer(TIMER_EVENT, 1000)
 screen_width, screen_height = 900, 900
 temp_width, temp_height = 900, 900
 FULL_W, FULL_H = display_info.current_w, display_info.current_h
@@ -15,7 +17,7 @@ running = True
 end_game = win = timer_active = False
 
 fading_value = 255
-fading_time = 5
+fading_time = 15
 
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
@@ -57,4 +59,4 @@ default_information = ["***** - PLAYER PREFERENCES - *****", "\nFullscreen: Fals
                     "\nWinsThisSession: 0", "\nWinsEver: 0", "\nLossesThisSession: 0", "\nLossesEver: 0", "\nAverageTime: 0:00",
                     "\nFastestTime: 0:00", "\nMostPlayedPreset: None"]
 
-window_sizes = ["900x900" "1024x768", "1280x720", "1280x800", "1440x900", "1600x1200", "1680x1050", "1920x1080", "2560x1440", "2560x1600"]
+window_sizes = ["900x900", "1024x768", "1280x720", "1280x800", "1440x900", "1600x1200", "1680x1050", "1920x1080", "2560x1440", "2560x1600"]
