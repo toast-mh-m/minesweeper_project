@@ -31,13 +31,12 @@ what i want in the settings:
 make it so you have to confirm settings!
 ### --- video & audio --- ###
 [x] fullscreen? (y/n) [auto on yes]
-[ ] aspect ratio (selection of presets) [only available on no fullscreen, just grayed out]
-- also make it so it crosses out the text if aspect ratio exceeds FULL_W & / FULL_H
-- make the left and right aspect ratio buttons into a def in another py file
-[ ] sound slider
+[x] aspect ratio (selection of presets) [only available on no fullscreen, just grayed out]
+[ ] sound slider    
 
 ### --- gameplay --- ###
 [ ] amount of tiles [2 text boxes separated by an 'x'] (num rows by num columns)
+- new idea, only presets
 [ ] amount of mines
 [ ] controls (for clicking tile, placing a flag, reseting board)
 [ ] first-click safety (symbol on random blank tile so you don't have to guess where to click first)

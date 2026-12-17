@@ -3,6 +3,7 @@ import pygame, math, configurating
 pygame.display.init()
 pygame.font.init()
 
+# important numbers
 num_rows = 10
 num_columns = 10
 

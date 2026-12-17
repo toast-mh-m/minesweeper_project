@@ -76,8 +76,7 @@ def make_tiles(num_rows, num_columns, tile_sheet, tile_scale, screen_width, scre
                           check_surroundings_for_mines["top right"],
                           check_surroundings_for_mines["bottom left"],
                           check_surroundings_for_mines["bottom right"]
-
-            ])
+                        ])
             tile_number = checks
                     
         if tile.mine == False:

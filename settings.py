@@ -3,9 +3,14 @@ import os
 from minesweeper import SpriteSheet
 
 pygame.display.init()
+pygame.mixer.init()
+explode_sfx = pygame.mixer.Sound(os.path.join("audio", "lose.mp3"))
+tick_sfx = pygame.mixer.Sound(os.path.join("audio", "tick.mp3"))
+explode_sfx.set_volume(0.25)
+tick_sfx.set_volume(0.1)
+
 display_info = pygame.display.Info()
-TIMER_EVENT = pygame.event.custom_type()
-pygame.time.set_timer(TIMER_EVENT, 1000)
+
 screen_width, screen_height = 900, 900
 temp_width, temp_height = 900, 900
 FULL_W, FULL_H = display_info.current_w, display_info.current_h
@@ -22,13 +27,14 @@ fading_time = 15
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 GRAY = (50, 50, 50)
+LIGHTGRAY = (100, 100, 100)
 
 # =============== WINDOW =============== #
 icon = pygame.image.load(os.path.join("assets", "icon.png"))
-# windowone = pygame.window.Window(title="Minesweeper", fullscreen_desktop=True)
-windowone = pygame.window.Window(title="Minesweeper", fullscreen_desktop=False, size=(screen_width, screen_height))
-windowone.set_icon(icon)
-screen = windowone.get_surface()
+# WINDOW = pygame.window.Window(title="Minesweeper", fullscreen_desktop=True)
+WINDOW = pygame.window.Window(title="Minesweeper", fullscreen_desktop=False, size=(screen_width, screen_height))
+WINDOW.set_icon(icon)
+screen = WINDOW.get_surface()
 initiate_center = None
 
 black_fading = pygame.Surface((FULL_W, FULL_H))

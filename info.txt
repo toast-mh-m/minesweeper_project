@@ -1,0 +1,20 @@
+***** - PLAYER PREFERENCES - *****
+Fullscreen: False
+AspectRatio: 1280x720
+WindowIndex: 2
+SoundSlider: 50%
+NumTiles: 16x16
+NumMines: 40
+First-ClickSafety: False
+ScoreStreak: True
+FaceSkin: Classic
+TileSkin: Classic
+BGColor: (50, 50, 50)
+** - STATS - **
+WinsThisSession: 0
+WinsEver: 0
+LossesThisSession: 0
+LossesEver: 0
+AverageTime: 0:00
+FastestTime: 0:00
+MostPlayedPreset: None

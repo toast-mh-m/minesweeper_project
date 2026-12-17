@@ -11,7 +11,7 @@ To-Do List:
 - [x] able to go back to main screen after starting the game!
 - [x] credits **to me**
 - [x] quit button
-- [ ] default settings
+- [x] default settings
 - [ ] implement settings
 * tile scaling
 * customize columns and rows (# x #)
